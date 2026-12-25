@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIGHT AI - Photo Editor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8ff;color:#172b4d}
+header{background:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #dce6f5}
+.logo{font-size:25px;font-weight:bold;color:#1264db}
+.logo span{background:#1264db;color:white;padding:7px 11px;border-radius:10px;margin-right:7px}
+button{border:0;border-radius:9px;padding:12px 18px;background:#1264db;color:white;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:45px 18px 25px}
+.hero h1{font-size:34px;margin:5px}
+.hero p{color:#60718c}
+.container{max-width:850px;margin:auto;padding:15px}
+.panel{background:white;border-radius:18px;padding:22px;margin:15px 0;box-shadow:0 5px 22px #dce6f5}
+.upload{border:2px dashed #8bb5f5;border-radius:15px;padding:35px 15px;text-align:center;background:#f7faff}
+.upload input{max-width:100%;margin:15px}
+#preview{display:none;max-width:100%;max-height:380px;margin:20px auto;border-radius:12px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature{background:#f0f6ff;padding:18px;border-radius:12px}
+.feature b{color:#1264db}
+footer{text-align:center;padding:25px;color:#718096;font-size:13px}
+.small{font-size:13px;color:#65758b;line-height:1.5}
+@media(max-width:500px){.hero h1{font-size:27px}.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><span>R</span>RIGHT AI</div>
+ <button onclick="alert('Login system agle step mein connect hoga.')">Login</button>
+</header>
+
+<section class="hero">
+ <h1>AI Photo Editing Studio</h1>
+ <p>Apni photo upload karein aur RIGHT AI ke saath editing shuru karein.</p>
+</section>
+
+<main class="container">
+ <section class="panel">
+  <h2>📸 Photo Upload</h2>
+  <div class="upload">
+   <h3>Apni photo yahan select karein</h3>
+   <p class="small">JPG, PNG ya WEBP format</p>
+   <input type="file" id="photo" accept="image/*">
+   <img id="preview" alt="Photo preview">
+  </div>
+  <p class="small">Photo preview aapke browser mein dikhega. Abhi AI enhancement service connect nahi hai.</p>
+  <button onclick="alert('AI Enhance backend agle development step mein connect hoga.')">✨ AI Enhance</button>
+  <button onclick="downloadPhoto()" style="background:#e8f1ff;color:#1264db">Download Original</button>
+ </section>
+
+ <section class="panel">
+  <h2>RIGHT AI Features</h2>
+  <div class="features">
+   <div class="feature">🖼️ <b>HD Photo Enhance</b><p class="small">Photo quality improve</p></div>
+   <div class="feature">✨ <b>Photo Restore</b><p class="small">Purani photo saaf karna</p></div>
+   <div class="feature">🌄 <b>Background Editor</b><p class="small">Background badalna</p></div>
+   <div class="feature">🔍 <b>4K Upscale</b><p class="small">High resolution output</p></div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>🔞 18+ Area</h2>
+  <p class="small">Sirf kanooni, consenting adults ke content ke liye. Bina permission kisi ki intimate image banana ya badalna allowed nahi hoga. Is section ko safety aur age verification ke saath baad mein connect kiya jayega.</p>
+ </section>
+</main>
+
+<footer>© 2026 RIGHT AI · Made with AI vision</footer>
+
+<script>
+let selectedPhoto=null;
+document.getElementById('photo').addEventListener('change',function(e){
+ const file=e.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Image file select karein.');return;}
+ selectedPhoto=file;
+ const preview=document.getElementById('preview');
+ preview.src=URL.createObjectURL(file);
+ preview.style.display='block';
+});
+function downloadPhoto(){
+ if(!selectedPhoto){alert('Pehle photo upload karein.');return;}
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(selectedPhoto);
+ link.download=selectedPhoto.name;
+ link.click();
+ URL.revokeObjectURL(link.href);
+}
+</script>
+</body>
+</html>
